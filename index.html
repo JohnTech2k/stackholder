@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta name="description" content="A simple, searchable home for the places you keep your things." />
+    <title>Stackholder — Keep track of your things</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Stackholder home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>stackholder<span class="brand-period">.</span></span>
+        </a>
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span> All items <span id="nav-count" class="nav-count">0</span></button>
+          <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span> Recently added</button>
+        </nav>
+        <div class="sidebar-label places-label">PLACES <button id="add-place-filter" class="tiny-plus" title="Add an item">＋</button></div>
+        <nav id="place-nav" class="side-nav place-nav" aria-label="Filter by place"></nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note-icon">✳</div>
+          <p><strong>A little less looking.</strong><br />A lot more finding.</p>
+          <span>Made for the things you always misplace.</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Your space</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">All items</strong></div>
+          <div class="topbar-actions"><span class="saved-status"><span class="status-dot"></span> Saved on this device</span><button class="avatar" aria-label="Your space">S</button></div>
+        </header>
+
+        <section class="content-wrap">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL INVENTORY</div><h1>Find it <span>when you need it.</span></h1><p class="page-subtitle">Keep track of what you own and exactly where you left it.</p></div>
+            <button id="add-item" class="primary-button"><span class="button-plus">＋</span> Add an item</button>
+          </div>
+
+          <section class="search-panel" aria-label="Search and filter items">
+            <label class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Search for anything…" autocomplete="off" /><kbd>⌘ K</kbd></label>
+            <div class="filter-group"><span class="filter-label">SHOWING</span><button class="filter-button" id="sort-button">Recently added <span>⌄</span></button></div>
+          </section>
+
+          <div class="results-row"><div><h2 id="results-title">Everything you’re keeping</h2><span id="results-subtitle">Your things, right where you left them.</span></div><span id="result-count" class="result-count">0 items</span></div>
+
+          <section id="items-grid" class="items-grid" aria-live="polite"></section>
+          <section id="empty-state" class="empty-state" hidden><div class="empty-illustration"><div class="empty-box">⌕</div><span class="spark spark-one">✳</span><span class="spark spark-two">✦</span></div><h3 id="empty-title">Nothing tucked away yet</h3><p id="empty-copy">Add your first item and you’ll always know where to find it.</p><button class="primary-button" id="empty-add"><span class="button-plus">＋</span> Add your first item</button></section>
+
+          <footer class="page-footer"><span><span class="footer-flower">✳</span> A place for all the little things.</span><span id="storage-note">Your list is private and saved in this browser.</span></footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="item-dialog" class="item-dialog">
+      <form id="item-form" method="dialog">
+        <div class="dialog-head"><div><div id="dialog-kicker" class="eyebrow"><span class="eyebrow-line"></span> ADD TO YOUR SPACE</div><h2 id="dialog-title">Where’s that thing?</h2></div><button type="button" id="dialog-close" class="close-button" aria-label="Close">×</button></div>
+        <p class="dialog-intro">A few details now will save you searching later.</p>
+        <input type="hidden" id="item-id" />
+        <label class="field-label" for="item-name">Item name <span>*</span></label><input id="item-name" class="text-field" maxlength="80" placeholder="e.g. Spare house keys" required />
+        <div class="form-columns"><div><label class="field-label" for="item-place">Place <span>*</span></label><input id="item-place" class="text-field" maxlength="60" placeholder="e.g. Home" list="place-options" required /><datalist id="place-options"></datalist></div><div><label class="field-label" for="item-area">Room or area</label><input id="item-area" class="text-field" maxlength="60" placeholder="e.g. Hallway" /></div></div>
+        <label class="field-label" for="item-location">Exact spot</label><input id="item-location" class="text-field" maxlength="100" placeholder="e.g. Top drawer, blue bowl" />
+        <label class="field-label" for="item-notes">Notes <span class="optional">OPTIONAL</span></label><textarea id="item-notes" class="text-field textarea-field" maxlength="240" placeholder="Anything else worth remembering?"></textarea>
+        <div class="dialog-actions"><button type="button" id="delete-item" class="delete-button" hidden>Delete item</button><span class="action-spacer"></span><button type="button" id="cancel-dialog" class="secondary-button">Cancel</button><button class="primary-button" type="submit"><span id="save-label">Save item</span><span class="button-arrow">↗</span></button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
